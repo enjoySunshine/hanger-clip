@@ -134,7 +134,7 @@
   math.mod = mod;
   math.clamp = clamp;
   math.random = random;
-  var math_abs$9 = Math.abs;
+  var math_abs$a = Math.abs;
   var math_sqrt$5 = Math.sqrt;
   var math_max$8 = Math.max;
   var math_min$8 = Math.min;
@@ -418,7 +418,7 @@
         return Vec22.neo(-v3.x, -v3.y);
       };
       Vec22.abs = function(v3) {
-        return Vec22.neo(math_abs$9(v3.x), math_abs$9(v3.y));
+        return Vec22.neo(math_abs$a(v3.x), math_abs$a(v3.y));
       };
       Vec22.mid = function(v3, w) {
         return Vec22.neo((v3.x + w.x) * 0.5, (v3.y + w.y) * 0.5);
@@ -958,7 +958,7 @@
       return Pool2;
     })()
   );
-  var math_abs$8 = Math.abs;
+  var math_abs$9 = Math.abs;
   var math_max$6 = Math.max;
   var TreeNode = (
     /** @class */
@@ -1337,7 +1337,7 @@
           if (node.height <= 1) {
             continue;
           }
-          var balance = math_abs$8(node.child2.height - node.child1.height);
+          var balance = math_abs$9(node.child2.height - node.child1.height);
           maxBalance = math_max$6(maxBalance, balance);
         }
         this.iteratorPool.release(it);
@@ -1451,7 +1451,7 @@
           }
           var c2 = node.aabb.getCenter();
           var h = node.aabb.getExtents();
-          var separation = math_abs$8(Vec2.dot(v3, Vec2.sub(p1, c2))) - Vec2.dot(abs_v, h);
+          var separation = math_abs$9(Vec2.dot(v3, Vec2.sub(p1, c2))) - Vec2.dot(abs_v, h);
           if (separation > 0) {
             continue;
           }
@@ -3250,7 +3250,7 @@
         plusScaleVec2(output2.pointA, rA2, normal$4);
         minusScaleVec2(output2.pointB, rB2, normal$4);
       } else {
-        var p = subVec2(temp$5, output2.pointA, output2.pointB);
+        var p = combine2Vec2(temp$5, 0.5, output2.pointA, 0.5, output2.pointB);
         copyVec2(output2.pointA, p);
         copyVec2(output2.pointB, p);
         output2.distance = 0;
@@ -3754,7 +3754,7 @@
     output2.iterations = iter;
     return true;
   };
-  var math_abs$7 = Math.abs;
+  var math_abs$8 = Math.abs;
   var math_max$3 = Math.max;
   var TOIInput = (
     /** @class */
@@ -3902,7 +3902,7 @@
           ++rootIterCount;
           ++stats.toiRootIters;
           var s3 = separationFunction.evaluate(t);
-          if (math_abs$7(s3 - target) < tolerance) {
+          if (math_abs$8(s3 - target) < tolerance) {
             t2 = t;
             break;
           }
@@ -4089,7 +4089,7 @@
   var separationFunction = new SeparationFunction();
   TimeOfImpact.Input = TOIInput;
   TimeOfImpact.Output = TOIOutput;
-  var math_abs$6 = Math.abs;
+  var math_abs$7 = Math.abs;
   var math_sqrt$3 = Math.sqrt;
   var math_min$5 = Math.min;
   var TimeStep = (
@@ -4342,7 +4342,7 @@
           }
           var rotation2 = h * w;
           if (rotation2 * rotation2 > SettingsInternal.maxRotationSquared) {
-            var ratio = SettingsInternal.maxRotation / math_abs$6(rotation2);
+            var ratio = SettingsInternal.maxRotation / math_abs$7(rotation2);
             w *= ratio;
           }
           plusScaleVec2(c, h, v);
@@ -4633,7 +4633,7 @@
           }
           var rotation2 = h * w;
           if (rotation2 * rotation2 > SettingsInternal.maxRotationSquared) {
-            var ratio = SettingsInternal.maxRotation / math_abs$6(rotation2);
+            var ratio = SettingsInternal.maxRotation / math_abs$7(rotation2);
             w *= ratio;
           }
           plusScaleVec2(c, h, v);
@@ -6993,6 +6993,7 @@
   );
   var math_max$1 = Math.max;
   var math_min$3 = Math.min;
+  var math_abs$6 = Math.abs;
   var temp$1 = vec2(0, 0);
   var e$1 = vec2(0, 0);
   var e1$1 = vec2(0, 0);
@@ -7110,10 +7111,11 @@
             var r = Vec2.sub(ps[ie2], ps[hull[m]]);
             var v3 = Vec2.sub(ps[j], ps[hull[m]]);
             var c2 = Vec2.crossVec2Vec2(r, v3);
-            if (c2 < 0) {
+            var tolerance = EPSILON * r.length() * v3.length();
+            if (c2 < -tolerance) {
               ie2 = j;
             }
-            if (c2 === 0 && v3.lengthSquared() > r.lengthSquared()) {
+            if (math_abs$6(c2) <= tolerance && v3.lengthSquared() > r.lengthSquared()) {
               ie2 = j;
             }
           }
@@ -9200,6 +9202,88 @@
       return GearJoint2;
     })(Joint)
   );
+  var LATCH_JOINT_TYPE = "latch-joint";
+  var DEFAULT_OFFSET = { x: 0, y: -0.6 };
+  var LatchJoint = (
+    /** @class */
+    (function(_super) {
+      __extends(LatchJoint2, _super);
+      function LatchJoint2(def, bodyA, bodyB, offset) {
+        var _this = _super.call(this, def, bodyA, bodyB) || this;
+        bodyA = _this.m_bodyA;
+        bodyB = _this.m_bodyB;
+        _this.m_type = LATCH_JOINT_TYPE;
+        var offsetValue = offset !== void 0 ? offset : def.offset !== void 0 ? def.offset : DEFAULT_OFFSET;
+        _this.m_offset = Vec2.clone(offsetValue);
+        return _this;
+      }
+      LatchJoint2.prototype.getOffset = function() {
+        return this.m_offset;
+      };
+      LatchJoint2.prototype.worldOffset = function() {
+        var carrierAngle = this.m_bodyA.c_position.a;
+        var qA = Rot.neo(carrierAngle);
+        return Rot.mulVec2(qA, this.m_offset);
+      };
+      LatchJoint2.prototype._serialize = function() {
+        return {
+          type: this.m_type,
+          bodyA: this.m_bodyA,
+          bodyB: this.m_bodyB,
+          collideConnected: this.m_collideConnected,
+          offset: this.m_offset
+        };
+      };
+      LatchJoint2._deserialize = function(data, world, restore) {
+        var restored = __assign({}, data);
+        restored.bodyA = restore(Body, data.bodyA, world);
+        restored.bodyB = restore(Body, data.bodyB, world);
+        return new LatchJoint2(restored);
+      };
+      LatchJoint2.prototype._reset = function(def) {
+        if (def.offset !== void 0) {
+          this.m_offset.set(def.offset);
+        }
+      };
+      LatchJoint2.prototype.getAnchorA = function() {
+        return this.m_bodyA.getPosition();
+      };
+      LatchJoint2.prototype.getAnchorB = function() {
+        return this.m_bodyB.getPosition();
+      };
+      LatchJoint2.prototype.getReactionForce = function(_inv_dt) {
+        return Vec2.zero();
+      };
+      LatchJoint2.prototype.getReactionTorque = function(_inv_dt) {
+        return 0;
+      };
+      LatchJoint2.prototype.initVelocityConstraints = function(_step) {
+      };
+      LatchJoint2.prototype.solveVelocityConstraints = function(_step) {
+        var bodyA = this.m_bodyA;
+        var bodyB = this.m_bodyB;
+        var vA2 = bodyA.c_velocity.v;
+        var wA = bodyA.c_velocity.w;
+        var vB2 = bodyB.c_velocity.v;
+        var r = this.worldOffset();
+        vB2.set(vA2.x - wA * r.y, vA2.y + wA * r.x);
+        bodyB.c_velocity.w = wA;
+      };
+      LatchJoint2.prototype.solvePositionConstraints = function(_step) {
+        var bodyA = this.m_bodyA;
+        var bodyB = this.m_bodyB;
+        var cA2 = bodyA.c_position.c;
+        var aA = bodyA.c_position.a;
+        var cB2 = bodyB.c_position.c;
+        var r = this.worldOffset();
+        cB2.set(cA2.x + r.x, cA2.y + r.y);
+        bodyB.c_position.a = aA;
+        return true;
+      };
+      LatchJoint2.TYPE = LATCH_JOINT_TYPE;
+      return LatchJoint2;
+    })(Joint)
+  );
   var DEFAULTS$5 = {
     maxForce: 1,
     maxTorque: 1,
@@ -10714,7 +10798,7 @@
     "Shape": Shape
   };
   var DESERIALIZE_BY_TYPE_FIELD = (_a = {}, _a[Body.STATIC] = Body, _a[Body.DYNAMIC] = Body, _a[Body.KINEMATIC] = Body, _a[ChainShape.TYPE] = ChainShape, // [BoxShape.TYPE]: BoxShape,
-  _a[PolygonShape.TYPE] = PolygonShape, _a[EdgeShape.TYPE] = EdgeShape, _a[CircleShape.TYPE] = CircleShape, _a[DistanceJoint.TYPE] = DistanceJoint, _a[FrictionJoint.TYPE] = FrictionJoint, _a[GearJoint.TYPE] = GearJoint, _a[MotorJoint.TYPE] = MotorJoint, _a[MouseJoint.TYPE] = MouseJoint, _a[PrismaticJoint.TYPE] = PrismaticJoint, _a[PulleyJoint.TYPE] = PulleyJoint, _a[RevoluteJoint.TYPE] = RevoluteJoint, _a[RopeJoint.TYPE] = RopeJoint, _a[WeldJoint.TYPE] = WeldJoint, _a[WheelJoint.TYPE] = WheelJoint, _a);
+  _a[PolygonShape.TYPE] = PolygonShape, _a[EdgeShape.TYPE] = EdgeShape, _a[CircleShape.TYPE] = CircleShape, _a[DistanceJoint.TYPE] = DistanceJoint, _a[FrictionJoint.TYPE] = FrictionJoint, _a[GearJoint.TYPE] = GearJoint, _a[LatchJoint.TYPE] = LatchJoint, _a[MotorJoint.TYPE] = MotorJoint, _a[MouseJoint.TYPE] = MouseJoint, _a[PrismaticJoint.TYPE] = PrismaticJoint, _a[PulleyJoint.TYPE] = PulleyJoint, _a[RevoluteJoint.TYPE] = RevoluteJoint, _a[RopeJoint.TYPE] = RopeJoint, _a[WeldJoint.TYPE] = WeldJoint, _a[WheelJoint.TYPE] = WheelJoint, _a);
   var DEFAULT_OPTIONS = {
     rootClass: World,
     preSerialize: function(obj) {
@@ -11763,6 +11847,8 @@
     GearJoint,
     Joint,
     JointEdge,
+    LATCH_JOINT_TYPE,
+    LatchJoint,
     Manifold,
     ManifoldPoint,
     get ManifoldType() {
@@ -11853,6 +11939,8 @@
   exports2.GearJoint = GearJoint;
   exports2.Joint = Joint;
   exports2.JointEdge = JointEdge;
+  exports2.LATCH_JOINT_TYPE = LATCH_JOINT_TYPE;
+  exports2.LatchJoint = LatchJoint;
   exports2.Manifold = Manifold;
   exports2.ManifoldPoint = ManifoldPoint;
   exports2.Mat22 = Mat22;

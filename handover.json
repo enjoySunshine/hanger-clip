@@ -1,0 +1,209 @@
+[
+  {
+    "gravity": {
+      "x": 0,
+      "y": -10
+    },
+    "bodies": [
+      {
+        "refIndex": 1,
+        "refType": "Body"
+      },
+      {
+        "refIndex": 2,
+        "refType": "Body"
+      },
+      {
+        "refIndex": 3,
+        "refType": "Body"
+      }
+    ],
+    "joints": [
+      {
+        "refIndex": 4,
+        "refType": "Joint"
+      }
+    ]
+  },
+  {
+    "type": "dynamic",
+    "bullet": false,
+    "fixedRotation": false,
+    "position": {
+      "x": 5,
+      "y": 2.1083333333333356
+    },
+    "angle": 0,
+    "linearVelocity": {
+      "x": 0,
+      "y": -5
+    },
+    "angularVelocity": 0,
+    "fixtures": [
+      {
+        "refIndex": 5,
+        "refType": "Fixture"
+      }
+    ]
+  },
+  {
+    "type": "dynamic",
+    "bullet": false,
+    "fixedRotation": false,
+    "position": {
+      "x": 0.7500000000000003,
+      "y": 3.4
+    },
+    "angle": 0,
+    "linearVelocity": {
+      "x": 1.5,
+      "y": 0
+    },
+    "angularVelocity": 0,
+    "fixtures": [
+      {
+        "refIndex": 6,
+        "refType": "Fixture"
+      }
+    ]
+  },
+  {
+    "type": "kinematic",
+    "bullet": false,
+    "fixedRotation": false,
+    "position": {
+      "x": 0.7500000000000003,
+      "y": 4
+    },
+    "angle": 0,
+    "linearVelocity": {
+      "x": 1.5,
+      "y": 0
+    },
+    "angularVelocity": 0,
+    "fixtures": [
+      {
+        "refIndex": 7,
+        "refType": "Fixture"
+      }
+    ]
+  },
+  {
+    "type": "latch-joint",
+    "bodyA": {
+      "refIndex": 3,
+      "refType": "Body"
+    },
+    "bodyB": {
+      "refIndex": 2,
+      "refType": "Body"
+    },
+    "collideConnected": false,
+    "offset": {
+      "x": 0,
+      "y": -0.6
+    }
+  },
+  {
+    "friction": 0,
+    "restitution": 0,
+    "density": 1,
+    "isSensor": false,
+    "filterGroupIndex": 0,
+    "filterCategoryBits": 1,
+    "filterMaskBits": 65535,
+    "shape": {
+      "refIndex": 8,
+      "refType": "Shape"
+    }
+  },
+  {
+    "friction": 0,
+    "restitution": 0,
+    "density": 1,
+    "isSensor": false,
+    "filterGroupIndex": 0,
+    "filterCategoryBits": 1,
+    "filterMaskBits": 65535,
+    "shape": {
+      "refIndex": 9,
+      "refType": "Shape"
+    }
+  },
+  {
+    "friction": 0,
+    "restitution": 0,
+    "density": 1,
+    "isSensor": false,
+    "filterGroupIndex": 0,
+    "filterCategoryBits": 1,
+    "filterMaskBits": 65535,
+    "shape": {
+      "refIndex": 10,
+      "refType": "Shape"
+    }
+  },
+  {
+    "type": "polygon",
+    "vertices": [
+      {
+        "x": 0.3,
+        "y": -0.3
+      },
+      {
+        "x": 0.3,
+        "y": 0.3
+      },
+      {
+        "x": -0.3,
+        "y": 0.3
+      },
+      {
+        "x": -0.3,
+        "y": -0.3
+      }
+    ]
+  },
+  {
+    "type": "polygon",
+    "vertices": [
+      {
+        "x": 0.3,
+        "y": -0.3
+      },
+      {
+        "x": 0.3,
+        "y": 0.3
+      },
+      {
+        "x": -0.3,
+        "y": 0.3
+      },
+      {
+        "x": -0.3,
+        "y": -0.3
+      }
+    ]
+  },
+  {
+    "type": "polygon",
+    "vertices": [
+      {
+        "x": 0.2,
+        "y": -0.1
+      },
+      {
+        "x": 0.2,
+        "y": 0.1
+      },
+      {
+        "x": -0.2,
+        "y": 0.1
+      },
+      {
+        "x": -0.2,
+        "y": -0.1
+      }
+    ]
+  }
+]

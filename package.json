@@ -100,6 +100,8 @@
     "lint:example": "eslint --fix './example/**/*.ts'",
     "pretty:example": "prettier --write './example/**/*.ts'",
     "test": "vitest run",
+    "test:hanger-clip": "vitest run src/hanger-clip/HangerClip.test.ts",
+    "hanger-clip": "node hanger-clip.cjs",
     "test:coverage": "vitest run --coverage",
     "test:types": "tsd --typings=./dist/planck.d.ts && tsd --typings=./dist/planck-with-testbed.d.ts",
     "preflight": "npm run lint && npm run test:types && npm run test",

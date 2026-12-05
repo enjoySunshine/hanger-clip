@@ -101,18 +101,23 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": [
-          "distance-joint",
-          "friction-joint",
-          "motor-joint",
-          "prismatic-joint",
-          "revolute-joint",
-          "weld-joint",
-          "wheel-joint"
-        ] },
+        "type": {
+          "type": "string",
+          "enum": [
+            "distance-joint",
+            "friction-joint",
+            "latch-joint",
+            "motor-joint",
+            "prismatic-joint",
+            "revolute-joint",
+            "weld-joint",
+            "wheel-joint"
+          ]
+        },
         "bodyA": { "$ref": "#Ref" },
         "bodyB": { "$ref": "#Ref" },
         "collideConnected": { "type": "boolean" },
+        "offset": { "$ref": "#Vec2" },
         "localAnchorA": { "$ref": "#Vec2" },
         "localAnchorB": { "$ref": "#Vec2" },
         "localAxis": { "$ref": "#Vec2" },
